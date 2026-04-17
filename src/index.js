@@ -1,17 +1,61 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
+import AllAbout from './About/AllAbout';
+import {createBrowserRouter,RouterProvider,} from "react-router";
+import Download from './Home/Download';
+import AllPrivacy from './Privacy/AllPrivacy';
+import AllProduct from './Product/AllProducts';
+import AllSingleProduct from './SingleProduct/AllSingleProduct';
+import { AllData } from './Data/AllData';
+import AllCart from './Cart/AllCart';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+
+let router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+  },
+
+  {
+    path: "About",
+    element: <AllAbout />,
+  },
+
+   {
+    path: "Download",
+    element: <Download />,
+  },
+   {
+    path: "Download",
+    element: <Download />,
+  },
+   {
+    path: "Privacy",
+    element: <AllPrivacy/>,
+  },
+   {
+    path: "Products",
+    element: <AllProduct/>,
+  },
+   {
+    path: "single-product/:id",
+    element: <AllSingleProduct/>,
+  },
+   {
+    path: "cart",
+    element: <AllCart/>,
+  },
+
+]);
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+
+  <AllData>
+
+    <RouterProvider router={router} />,
+  </AllData>
+
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+
